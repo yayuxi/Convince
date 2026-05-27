@@ -16,6 +16,11 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.sp
 
 
 val ComicSans = FontFamily(
@@ -48,25 +53,120 @@ fun GameScreen(navController: NavController) {
         )
 
         Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+
+            Spacer(modifier = Modifier.height(60.dp))
+
+            // QUESTION TITLE
+            Text(
+                text = current?.question ?: "Loading...",
+                color = Color.Blue,
+                fontFamily = ComicSans,
+                fontSize = 32.sp,
+                lineHeight = 40.sp,
+                textAlign = TextAlign.Center
+            )
+
+            Spacer(modifier = Modifier.height(50.dp))
+
+            // CHOICES
+            current?.choices?.forEach { choice ->
+
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth(0.8f)
+                        .padding(vertical = 8.dp)
+                        .padding(16.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+
+                    Text(
+                        text = choice,
+                        color = Color.Black,
+                        fontFamily = ComicSans,
+                        fontSize = 24.sp,
+                        textAlign = TextAlign.Center
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.weight(1f))
+
+            Button(
+                onClick = { nextQuestion() },
+                modifier = Modifier.fillMaxWidth(0.7f)
+            ) {
+                Text(
+                    "Next Question",
+                    fontFamily = ComicSans
+                )
+            }
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            Button(
+                onClick = { navController.popBackStack() },
+                modifier = Modifier.fillMaxWidth(0.5f)
+            ) {
+                Text(
+                    "Back",
+                    fontFamily = ComicSans
+                )
+            }
+
+            Spacer(modifier = Modifier.height(20.dp))
+        }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun PreviewGame() {
+    val fakeQuestion = DebateQuestion(
+        question = "What is the best food?",
+        choices = listOf("Pizza", "Burgers", "Tacos")
+    )
+
+    GameScreenPreviewContent(fakeQuestion)
+}
+
+
+@Composable
+fun GameScreenPreviewContent(question: DebateQuestion) {
+    Box(modifier = Modifier.fillMaxSize()) {
+
+        Image(
+            painter = painterResource(id = R.drawable.background),
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize()
+        )
+
+        Column(
             modifier = Modifier.fillMaxSize(),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Text(current?.let { generatePrompt(it) } ?: "Loading...",
+            Text(generatePrompt(question),
                 color = Color.Blue,
-                fontFamily = ComicSans
-            )
+                fontFamily = ComicSans)
 
-            Spacer(modifier = Modifier.height(20.dp))
+            Spacer(modifier = Modifier.height(50.dp))
 
-            Button(onClick = { nextQuestion() }) {
-                Text("Next Question")
-            }
+            Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.Bottom, horizontalAlignment = Alignment.CenterHorizontally){
+                Button(onClick = { }) {
+                    Text("Next Question")
+                }
 
-            Spacer(modifier = Modifier.height(10.dp))
+                Spacer(modifier = Modifier.height(10.dp))
 
-            Button(onClick = { navController.popBackStack() }) {
-                Text("Back")
+                Button(onClick = { }) {
+                    Text("Back")
+                }
             }
         }
     }

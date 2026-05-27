@@ -36,5 +36,5 @@ fun loadQuestions(context: Context): List<DebateQuestion> {
 }
 
 fun generatePrompt(question: DebateQuestion): String {
-    return question.question + " " + question.choices.joinToString(" vs ")
+    return question.question + "\n\n " + question.choices.joinToString("\n")
 }
